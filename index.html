@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HC DARK - منصة تكوينات الإنترنت</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="navbar">
+            <div class="logo">HC <span>DARK</span></div>
+        </nav>
+
+        <header class="hero">
+            <h1>تحويل انترنت مجاني</h1>
+            <p>أسرع منصة لتحميل ملفات كونفيك NPVT و HC</p>
+        </header>
+
+        <main>
+            <section id="homePage" class="sections-grid">
+                <div class="card" onclick="showCategory('ima')">
+                    <i class="fas fa-signal"></i>
+                    <h3>ملفات IMA</h3>
+                    <span>عرض الملفات</span>
+                </div>
+                <div class="card" onclick="showCategory('orange')">
+                    <i class="fas fa-signal"></i>
+                    <h3>ملفات ORANGE</h3>
+                    <span>عرض الملفات</span>
+                </div>
+                <div class="card" onclick="showCategory('inwi')">
+                    <i class="fas fa-signal"></i>
+                    <h3>ملفات INWI</h3>
+                    <span>عرض الملفات</span>
+                </div>
+                <div class="card" onclick="showAdminPanel()">
+                    <i class="fas fa-user-shield"></i>
+                    <h3>لوحة الإدارة</h3>
+                    <span>تسجيل الدخول</span>
+                </div>
+            </section>
+
+            <section id="categoryPage" class="hidden">
+                <div class="page-header">
+                    <button class="back-icon" onclick="goHome()">
+                        <i class="fas fa-arrow-right"></i> رجوع
+                    </button>
+                    <h2 id="catTitle">اسم القسم</h2>
+                </div>
+                <div id="fileList" class="file-list">
+                    </div>
+            </section>
+
+            <section id="uploadPage" class="hidden">
+                <div class="admin-panel">
+                    <h2>نشر ملف جديد</h2>
+                    <div id="lockScreen">
+                        <p>هذه المنطقة مخصصة للمدير فقط</p>
+                        <input type="password" id="adminPass" placeholder="أدخل كلمة السر">
+                        <button onclick="unlockAdmin()" class="submit-btn">دخول</button>
+                        <button onclick="goHome()" class="cancel-link">إلغاء</button>
+                    </div>
+                    
+                    <form id="uploadForm" class="hidden">
+                        <div class="form-group">
+                            <label>اسم الملف (مثال: Config V1):</label>
+                            <input type="text" id="fileName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>القسم المستهدف:</label>
+                            <select id="fileCat">
+                                <option value="ima">IMA</option>
+                                <option value="orange">ORANGE</option>
+                                <option value="inwi">INWI</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>رابط التحميل المباشر:</label>
+                            <input type="url" id="fileUrl" placeholder="https://..." required>
+                        </div>
+                        <button type="submit" class="submit-btn">نشر الملف الآن</button>
+                        <button type="button" class="cancel-link" onclick="goHome()">تراجع</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 جميع الحقوق محفوظة لـ <strong>HC DARK</strong></p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
